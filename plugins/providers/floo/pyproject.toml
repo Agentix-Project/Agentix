@@ -1,0 +1,34 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "agentix-provider-floo"
+version = "0.1.0"
+description = "Floo provider backend for Agentix (registers the `floo` backend)"
+requires-python = ">=3.11"
+dependencies = [
+    # Protocol + dataclasses all live in core agentix.
+    "agentixx",
+    # Floo's sandbox SDK. The SDK belongs to this backend member,
+    # not to core agentixx.
+    "floo-sandbox>=0.2",
+]
+
+# `agentixx` is the monorepo workspace root — used editable, never from
+# PyPI. Core edits are live here with no release step.
+[tool.uv.sources]
+agentixx = { workspace = true }
+
+# `uv sync` makes `providers().get("floo")` work with zero framework
+# changes — the registry walks this entry-point group.
+[project.entry-points."agentix.provider"]
+floo = "agentix.provider.floo:FlooProvider"
+
+[tool.hatch.build.targets.wheel]
+# One file at `agentix/provider/floo.py`; the namespace dirs carry no
+# __init__.py here — those belong to core agentix.
+packages = ["agentix"]
+
+# ruff / pyright / pytest config is centralized in the workspace-root
+# pyproject.toml — this member doesn't repeat it.
