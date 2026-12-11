@@ -181,12 +181,17 @@ the real `cape` CLI before production use — see the checklist in
 | `AGENTIX_BIND_PORT` | runtime server | Sandbox-side bind port, default `8000` |
 | `DAYTONA_API_KEY` | `daytona` backend | API authentication |
 | `E2B_API_KEY` / `E2B_TEMPLATE_ID` | `e2b` backend | API authentication and template selection |
+| `FLOO_API_KEY` / `FLOO_ORG_ID` | `floo` backend | API authentication and org selection (`FLOO_KEY` accepted as an alias) |
 | `CAPE_CONTROLLER_URL` / `CAPE_TOKEN` / `CAPE_TOKEN_FILE` / `CAPE_BINARY` | `cape` backend | Controller endpoint, authentication, and CLI selection |
 
 The `daytona` and `e2b` backends are placeholders today: they validate
 configuration but their lifecycle methods raise `NotImplementedError`
-pending integration. `docker`/`podman`, `apptainer`, and `uv` are the
-working backends. The `uv` backend materializes the runtime from a local
+pending integration. `docker`/`podman`, `apptainer`, `uv`, and `floo`
+are the working backends. The `floo` backend creates a
+[Floo](https://getfloo.com) sandbox from the task image, uploads the
+bundle tar into it, and returns the sandbox's encrypted-port tunnel
+URL as the runtime URL (see
+[`plugins/providers/floo/README.md`](https://github.com/Agentix-Project/Agentix/tree/master/plugins/providers/floo)). The `uv` backend materializes the runtime from a local
 uv venv with no container — no isolation, but the fastest path to run the
 runtime/RPC stack on a bare host for local dev, CI, or trusted eval (see
 [`plugins/providers/uv/README.md`](https://github.com/Agentix-Project/Agentix/tree/master/plugins/providers/uv)).
